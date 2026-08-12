@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Casts\SafeEncrypted;
 
 class Lapinhar extends Model
 {
@@ -24,8 +25,8 @@ class Lapinhar extends Model
 
     protected $casts = [
         'tanggal_surat' => 'date',
-        'peristiwa' => 'encrypted', // Data otomatis dienkripsi di database
-        'pendapat' => 'encrypted',  // Data otomatis dienkripsi di database
+        'peristiwa' => SafeEncrypted::class,
+        'pendapat' => SafeEncrypted::class,
     ];
 
     public function user(): BelongsTo

@@ -23,9 +23,9 @@ return new class extends Migration
             $table->string('nomor_sk')->nullable();
 
             // Profil Kegiatan
-            $table->string('kegiatan_utama');
+            $table->text('kegiatan_utama');
             $table->integer('jumlah_anggota')->nullable();
-            $table->string('afiliasi')->nullable();
+            $table->text('afiliasi')->nullable();
 
             // Status
             $table->string('status_pengawasan')->default('aktif');

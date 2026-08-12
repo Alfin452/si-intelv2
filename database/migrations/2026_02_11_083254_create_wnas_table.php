@@ -17,11 +17,11 @@ return new class extends Migration
             $table->string('tempat_lahir')->nullable();
             $table->date('tanggal_lahir')->nullable();
             $table->string('negara_asal');
-            $table->string('nomor_paspor');
+            $table->text('nomor_paspor');
 
             // Detail Kunjungan
-            $table->string('tujuan_kunjungan');
-            $table->string('sponsor')->nullable();
+            $table->text('tujuan_kunjungan');
+            $table->text('sponsor')->nullable();
             $table->text('tempat_tinggal');
             $table->date('masa_berlaku_izin');
 

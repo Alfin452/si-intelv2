@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Casts\SafeEncrypted;
 
 class Wna extends Model
 {
@@ -24,15 +25,13 @@ class Wna extends Model
     ];
 
     protected $casts = [
-        // Perbaikan format tanggal agar otomatis jadi objek Carbon
         'tanggal_lahir' => 'date',
         'masa_berlaku_izin' => 'date', 
         
-        // Enkripsi data tingkat tinggi
-        'nomor_paspor' => 'encrypted',
-        'tempat_tinggal' => 'encrypted',
-        'tujuan_kunjungan' => 'encrypted',
-        'sponsor' => 'encrypted',
+        'nomor_paspor' => SafeEncrypted::class,
+        'tempat_tinggal' => SafeEncrypted::class,
+        'tujuan_kunjungan' => SafeEncrypted::class,
+        'sponsor' => SafeEncrypted::class,
     ];
 
     public function user(): BelongsTo

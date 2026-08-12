@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Casts\SafeEncrypted;
 
 class PamSdo extends Model
 {
@@ -25,7 +26,7 @@ class PamSdo extends Model
     protected $casts = [
         'tanggal_kegiatan' => 'date', // Aku tambahkan ini juga biar format tanggalnya otomatis
         'batas_waktu' => 'date',
-        'keterangan' => 'encrypted',
+        'keterangan' => SafeEncrypted::class,
     ];
 
     public function user(): BelongsTo

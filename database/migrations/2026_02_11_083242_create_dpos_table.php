@@ -15,9 +15,9 @@ return new class extends Migration
             $table->string('nama_lengkap');
             $table->string('tempat_lahir')->nullable();
             $table->date('tanggal_lahir')->nullable();
-            $table->string('kasus');
+            $table->text('kasus');
             $table->string('status_hukum');
-            $table->string('ciri_fisik')->nullable();
+            $table->text('ciri_fisik')->nullable();
             $table->string('foto')->nullable();
 
             $table->enum('status_pencarian', ['buron', 'tertangkap'])->default('buron');

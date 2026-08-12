@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Casts\SafeEncrypted;
 
 class Ormas extends Model
 {
@@ -27,10 +28,9 @@ class Ormas extends Model
     protected $casts = [
         'batas_waktu' => 'date', // Otomatis format tanggal
         
-        // Enkripsi data sensitif (Yang tidak dipakai buat Search)
-        'alamat_sekretariat' => 'encrypted',
-        'kegiatan_utama' => 'encrypted',
-        'afiliasi' => 'encrypted',
+        'alamat_sekretariat' => SafeEncrypted::class,
+        'kegiatan_utama' => SafeEncrypted::class,
+        'afiliasi' => SafeEncrypted::class,
     ];
 
     public function user(): BelongsTo

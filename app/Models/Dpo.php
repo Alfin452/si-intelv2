@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Casts\SafeEncrypted;
 
 class Dpo extends Model
 {
@@ -24,8 +25,8 @@ class Dpo extends Model
     protected $casts = [
         'tanggal_lahir' => 'date',
         'batas_waktu' => 'date',
-        'kasus' => 'encrypted',
-        'ciri_fisik' => 'encrypted',
+        'kasus' => SafeEncrypted::class,
+        'ciri_fisik' => SafeEncrypted::class,
     ];
 
     public function user(): BelongsTo

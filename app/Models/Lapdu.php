@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Casts\SafeEncrypted;
 
 class Lapdu extends Model
 {
@@ -25,11 +26,10 @@ class Lapdu extends Model
 
     protected $casts = [
         'tanggal_terima' => 'date',
-        // Tambahan Enkripsi
-        'nik' => 'encrypted',
-        'no_hp_pelapor' => 'encrypted',
-        'uraian_pengaduan' => 'encrypted',
-        'keterangan_tindak_lanjut' => 'encrypted',
+        'nik' => SafeEncrypted::class,
+        'no_hp_pelapor' => SafeEncrypted::class,
+        'uraian_pengaduan' => SafeEncrypted::class,
+        'keterangan_tindak_lanjut' => SafeEncrypted::class,
     ];
 
     public function user(): BelongsTo

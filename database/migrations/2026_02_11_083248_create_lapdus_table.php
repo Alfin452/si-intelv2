@@ -18,8 +18,8 @@ return new class extends Migration
 
             // Data Pelapor & Terlapor
             $table->string('nama_pelapor');
-            $table->string('nik')->nullable();
-            $table->string('no_hp_pelapor')->nullable();
+            $table->text('nik')->nullable();
+            $table->text('no_hp_pelapor')->nullable();
             $table->string('nama_terlapor')->nullable();
 
             // Detail Aduan
