@@ -153,6 +153,10 @@
                     <td class="label">Berlaku Izin s/d</td>
                     <td>: <strong>{{ \Carbon\Carbon::parse($item->masa_berlaku_izin)->translatedFormat('d F Y') }}</strong></td>
                 </tr>
+                <tr>
+                    <td class="label">Catatan Kasus</td>
+                    <td>: {{ $item->kasus ?? '-' }}</td>
+                </tr>
             </table>
         </div>
     </div>

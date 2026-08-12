@@ -9,7 +9,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="font-sans antialiased text-white">
+<body class="font-sans antialiased text-white bg-[#0f1713] min-h-screen">
     {{ $slot }}
 </body>
 

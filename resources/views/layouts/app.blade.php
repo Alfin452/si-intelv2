@@ -12,6 +12,42 @@
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,800&display=swap" rel="stylesheet" />
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <!-- Flatpickr CSS & JS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://npmcdn.com/flatpickr/dist/l10n/id.js"></script>
+    <style>
+        .flatpickr-calendar.dark {
+            background: #1e2f25 !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5) !important;
+            border-radius: 0.75rem !important;
+            z-index: 99999 !important;
+        }
+        .flatpickr-calendar.dark .flatpickr-day.selected {
+            background: #059669 !important;
+            border-color: #059669 !important;
+            font-weight: bold;
+        }
+        .flatpickr-calendar.dark .flatpickr-day:hover {
+            background: rgba(255, 255, 255, 0.1) !important;
+        }
+        .flatpickr-calendar.dark .flatpickr-months .flatpickr-month {
+            background: #182a20 !important;
+            color: #f1f5f9 !important;
+            border-top-left-radius: 0.75rem;
+            border-top-right-radius: 0.75rem;
+        }
+        .flatpickr-calendar.dark .flatpickr-current-month .flatpickr-monthDropdown-months {
+            background: #182a20 !important;
+        }
+        .flatpickr-calendar.dark span.flatpickr-weekday {
+            background: #182a20 !important;
+            color: #94a3b8 !important;
+        }
+    </style>
 </head>
 
 <body class="font-sans antialiased bg-slate-50 text-slate-900"

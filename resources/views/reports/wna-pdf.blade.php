@@ -126,6 +126,9 @@
                 <td>
                     Giat: {{ $item->tujuan_kunjungan }}<br>
                     Sponsor: {{ $item->sponsor ?? '-' }}
+                    @if($item->kasus)
+                    <br><strong style="color: #990000;">Kasus:</strong> {{ $item->kasus }}
+                    @endif
                 </td>
                 <td align="center">
                     s/d {{ \Carbon\Carbon::parse($item->masa_berlaku_izin)->format('d-m-Y') }}

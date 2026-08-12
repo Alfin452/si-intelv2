@@ -340,12 +340,81 @@
                     <div class="space-y-4">
                         <div>
                             <label class="block text-[11px] font-medium text-slate-300 mb-1.5">Tanggal Dibuka</label>
-                            <input type="date" wire:model="tanggal_buka" class="w-full bg-[#1e2f25] border border-white/10 rounded-lg text-sm text-slate-200 focus:ring-1 focus:ring-[#5e61ff] focus:border-[#5e61ff] px-4 py-2.5 transition [color-scheme:dark]">
+                            <div 
+                                wire:ignore
+                                x-data="{
+                                    value: @entangle('tanggal_buka'),
+                                    picker: null,
+                                    init() {
+                                        this.picker = flatpickr(this.$refs.inputBuka, {
+                                            dateFormat: 'Y-m-d',
+                                            defaultDate: this.value,
+                                            locale: 'id',
+                                            theme: 'dark',
+                                            clickOpens: true,
+                                            onChange: (selectedDates, dateStr) => {
+                                                this.value = dateStr;
+                                            }
+                                        });
+                                        this.$watch('value', val => {
+                                            if (this.picker && val !== this.picker.input.value) {
+                                                this.picker.setDate(val || '', false);
+                                            }
+                                        });
+                                    }
+                                }"
+                                class="relative"
+                            >
+                                <input 
+                                    x-ref="inputBuka" 
+                                    type="text" 
+                                    placeholder="Pilih tanggal dibuka..." 
+                                    class="w-full bg-[#1e2f25] border border-white/10 rounded-lg text-sm text-slate-200 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 px-4 py-2.5 pr-10 transition cursor-pointer"
+                                >
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
+                                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 002-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                </div>
+                            </div>
                             @error('tanggal_buka') <span class="text-rose-400 text-[10px] mt-1 block">{{ $message }}</span> @enderror
                         </div>
+
                         <div>
                             <label class="block text-[11px] font-medium text-slate-300 mb-1.5">Tanggal Ditutup</label>
-                            <input type="date" wire:model="tanggal_tutup" class="w-full bg-[#1e2f25] border border-white/10 rounded-lg text-sm text-slate-200 focus:ring-1 focus:ring-[#5e61ff] focus:border-[#5e61ff] px-4 py-2.5 transition [color-scheme:dark]">
+                            <div 
+                                wire:ignore
+                                x-data="{
+                                    value: @entangle('tanggal_tutup'),
+                                    picker: null,
+                                    init() {
+                                        this.picker = flatpickr(this.$refs.inputTutup, {
+                                            dateFormat: 'Y-m-d',
+                                            defaultDate: this.value,
+                                            locale: 'id',
+                                            theme: 'dark',
+                                            clickOpens: true,
+                                            onChange: (selectedDates, dateStr) => {
+                                                this.value = dateStr;
+                                            }
+                                        });
+                                        this.$watch('value', val => {
+                                            if (this.picker && val !== this.picker.input.value) {
+                                                this.picker.setDate(val || '', false);
+                                            }
+                                        });
+                                    }
+                                }"
+                                class="relative"
+                            >
+                                <input 
+                                    x-ref="inputTutup" 
+                                    type="text" 
+                                    placeholder="Pilih tanggal ditutup..." 
+                                    class="w-full bg-[#1e2f25] border border-white/10 rounded-lg text-sm text-slate-200 focus:ring-1 focus:ring-emerald-500 focus:border-emerald-500 px-4 py-2.5 pr-10 transition cursor-pointer"
+                                >
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
+                                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 002-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                </div>
+                            </div>
                             @error('tanggal_tutup') <span class="text-rose-400 text-[10px] mt-1 block">{{ $message }}</span> @enderror
                         </div>
                     </div>
