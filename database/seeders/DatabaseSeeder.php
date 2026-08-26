@@ -19,38 +19,46 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // 1. BUAT AKUN PENGGUNA (ADMIN & STAFF)
-        $admin = User::create([
-            'name'     => 'DIMAS PURNAMA PUTRA, S.H., M.H.',
-            'nip'      => '199001012015011001',
-            'email'    => 'admin@kejaksaan.go.id',
-            'password' => Hash::make('adminintel123'),
-            'role'     => 'admin',
-            'jabatan'  => 'Kepala Seksi Intelijen',
-        ]);
+        $admin = User::firstOrCreate(
+            ['email' => 'admin@kejaksaan.go.id'],
+            [
+                'name'     => 'DIMAS PURNAMA PUTRA, S.H., M.H.',
+                'nip'      => '199001012015011001',
+                'password' => Hash::make('adminintel123'),
+                'role'     => 'admin',
+                'jabatan'  => 'Kepala Seksi Intelijen',
+            ]
+        );
 
-        $staff1 = User::create([
-            'name'     => 'STAFF INTELIJEN 01',
-            'nip'      => '199001012015011002',
-            'email'    => 'staff@kejaksaan.go.id',
-            'password' => Hash::make('staffintel123'),
-            'role'     => 'staff',
-            'jabatan'  => 'Staf Operasional Lapangan',
-        ]);
+        $staff1 = User::firstOrCreate(
+            ['email' => 'staff@kejaksaan.go.id'],
+            [
+                'name'     => 'STAFF INTELIJEN 01',
+                'nip'      => '199001012015011002',
+                'password' => Hash::make('staffintel123'),
+                'role'     => 'staff',
+                'jabatan'  => 'Staf Operasional Lapangan',
+            ]
+        );
 
-        $staff2 = User::create([
-            'name'     => 'AHMAD FAUZI, S.H.',
-            'nip'      => '199203152018021003',
-            'email'    => 'fauzi@kejaksaan.go.id',
-            'password' => Hash::make('staffintel123'),
-            'role'     => 'staff',
-            'jabatan'  => 'Staf Analis Intelijen',
-        ]);
+        $staff2 = User::firstOrCreate(
+            ['email' => 'fauzi@kejaksaan.go.id'],
+            [
+                'name'     => 'AHMAD FAUZI, S.H.',
+                'nip'      => '199203152018021003',
+                'password' => Hash::make('staffintel123'),
+                'role'     => 'staff',
+                'jabatan'  => 'Staf Analis Intelijen',
+            ]
+        );
 
         // 2. ATUR PERIODE PELAPORAN GLOBAL (AKTIF)
-        PeriodePelaporan::create([
-            'tanggal_buka'  => Carbon::now()->startOfMonth()->format('Y-m-d'),
-            'tanggal_tutup' => Carbon::now()->endOfMonth()->format('Y-m-d'),
-        ]);
+        if (!PeriodePelaporan::exists()) {
+            PeriodePelaporan::create([
+                'tanggal_buka'  => Carbon::now()->startOfMonth()->format('Y-m-d'),
+                'tanggal_tutup' => Carbon::now()->endOfMonth()->format('Y-m-d'),
+            ]);
+        }
 
         // 3. SEEDER LAPINHAR (LAPORAN INFORMASI HARIAN)
         $lapinhars = [
