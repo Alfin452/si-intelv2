@@ -3,11 +3,14 @@
 namespace App\Livewire\PamSdo;
 
 use App\Models\PamSdo;
+use App\Models\User;
+use App\Notifications\LaporanPetugasBaru;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Layout;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
 
@@ -59,7 +62,21 @@ class PamSdoIndex extends Component
 
         $data = $query->latest()->paginate(10);
 
-        return view('livewire.pam-sdo.pam-sdo-index', ['pam_sdos' => $data]);
+        $totalPam = PamSdo::count();
+        $totalAman = PamSdo::where('status', 'Aman')->count();
+        $totalWaspada = PamSdo::where('status', '!=', 'Aman')->count();
+        $pamCategories = PamSdo::select('kategori_pam', \Illuminate\Support\Facades\DB::raw('count(*) as total'))
+            ->groupBy('kategori_pam')
+            ->pluck('total', 'kategori_pam')
+            ->toArray();
+
+        return view('livewire.pam-sdo.pam-sdo-index', [
+            'pam_sdos' => $data,
+            'totalPam' => $totalPam,
+            'totalAman' => $totalAman,
+            'totalWaspada' => $totalWaspada,
+            'pamCategories' => $pamCategories
+        ]);
     }
 
     public function create()
@@ -158,6 +175,17 @@ class PamSdoIndex extends Component
         } else {
             $dataToSave['user_id'] = Auth::id();
             PamSdo::create($dataToSave);
+
+            $admins = User::where('role', 'admin')->get();
+            if ($admins->isNotEmpty()) {
+                Notification::send($admins, new LaporanPetugasBaru(
+                    'PAM SDO',
+                    $this->nama_kegiatan . ' (' . $this->kategori_pam . ')',
+                    Auth::user()->name,
+                    route('pam-sdo.index')
+                ));
+            }
+
             session()->flash('message', 'Laporan PAM SDO baru berhasil dibuat.');
         }
 

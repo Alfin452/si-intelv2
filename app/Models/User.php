@@ -109,4 +109,14 @@ class User extends Authenticatable
     {
         return $this->hasMany(JmsActivity::class);
     }
+
+    public function kerawanans()
+    {
+        return $this->hasMany(Kerawanan::class);
+    }
+
+    public function jadwalKegiatans()
+    {
+        return $this->hasMany(JadwalKegiatan::class);
+    }
 }

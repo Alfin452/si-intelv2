@@ -51,6 +51,61 @@
         </div>
         @endif
 
+        <!-- PAM SDO Stats & Category Distribution -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+                <div class="bg-[#24382d] p-5 rounded-2xl shadow-lg border border-white/5 flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Total Objek PAM</p>
+                        <p class="text-2xl font-black text-white mt-1">{{ number_format($totalPam ?? 0) }}</p>
+                        <p class="text-[11px] text-purple-400 font-medium mt-0.5">Pengamanan Terdaftar</p>
+                    </div>
+                    <div class="p-3 bg-purple-500/10 rounded-xl text-purple-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                </div>
+
+                <div class="bg-[#24382d] p-5 rounded-2xl shadow-lg border border-white/5 flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Kondisi Aman</p>
+                        <p class="text-2xl font-black text-emerald-400 mt-1">{{ number_format($totalAman ?? 0) }}</p>
+                        <p class="text-[11px] text-emerald-300 font-medium mt-0.5">Status Kondusif</p>
+                    </div>
+                    <div class="p-3 bg-emerald-500/10 rounded-xl text-emerald-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                </div>
+
+                <div class="bg-[#24382d] p-5 rounded-2xl shadow-lg border border-white/5 flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Perhatian / Waspada</p>
+                        <p class="text-2xl font-black text-amber-400 mt-1">{{ number_format($totalWaspada ?? 0) }}</p>
+                        <p class="text-[11px] text-amber-300 font-medium mt-0.5">Monitoring Ketat</p>
+                    </div>
+                    <div class="p-3 bg-amber-500/10 rounded-xl text-amber-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mini Doughnut Chart Card -->
+            <div class="lg:col-span-2 bg-[#24382d] p-5 rounded-2xl shadow-lg border border-white/5 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                            Grafik Distribusi Kategori PAM SDO
+                        </h3>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Persentase pengamanan proyek strategis daerah & sumber daya organisasi</p>
+                    </div>
+                    <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 bg-purple-500/10 text-purple-300 border border-purple-500/20 rounded-lg">Kategori PAM</span>
+                </div>
+                <div class="relative w-full h-[180px] bg-[#1e2f25] rounded-xl p-2 border border-white/5 flex items-center justify-center" wire:ignore>
+                    <canvas id="pamCategoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+
         <div class="relative group">
             <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                 <svg class="h-5 w-5 text-slate-500 group-focus-within:text-emerald-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -307,4 +362,61 @@
         </div>
     </div>
     @endif
+
+<script>
+    let pamChartInstance = null;
+
+    function renderPamChart() {
+        const ctx = document.getElementById('pamCategoryChart');
+        if (!ctx) return;
+
+        if (pamChartInstance) {
+            pamChartInstance.destroy();
+        }
+
+        const labels = {!! json_encode(array_map('strtoupper', array_keys($pamCategories))) !!};
+        const data = {!! json_encode(array_values($pamCategories)) !!};
+
+        pamChartInstance = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: data,
+                    backgroundColor: ['#a855f7', '#06b6d4', '#f59e0b', '#ec4899', '#10b981'],
+                    borderWidth: 2,
+                    borderColor: '#1e2f25'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'right',
+                        labels: {
+                            color: '#cbd5e1',
+                            font: { size: 9, weight: 'bold' },
+                            padding: 8,
+                            boxWidth: 12
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: '#182a20',
+                        titleColor: '#fff',
+                        bodyColor: '#cbd5e1',
+                        borderColor: 'rgba(255,255,255,0.1)',
+                        borderWidth: 1,
+                        padding: 8,
+                        cornerRadius: 8
+                    }
+                }
+            }
+        });
+    }
+
+    document.addEventListener('livewire:initialized', renderPamChart);
+    document.addEventListener('livewire:navigated', renderPamChart);
+</script>
 </div>

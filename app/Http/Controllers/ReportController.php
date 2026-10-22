@@ -8,7 +8,9 @@ use App\Models\Ormas;
 use App\Models\PamSdo;
 use App\Models\Lapinhar;
 use App\Models\JmsActivity;
-use App\Models\Kerawanan; // <-- [DITAMBAHKAN] Import model Kerawanan
+use App\Models\Kerawanan;
+use App\Models\JadwalKegiatan;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Barryvdh\DomPDF\Facade\Pdf;
 
@@ -180,5 +182,64 @@ class ReportController extends Controller
 
         // 6. Stream / Download PDF
         return $pdf->stream('Laporan_Pemetaan_Intelijen_' . date('Ymd') . '.pdf');
+    }
+
+    /**
+     * LAPORAN KINERJA PEGAWAI / STATISTIK PERSONIL
+     */
+    public function cetakUserStats(Request $request)
+    {
+        $users = User::all()->map(function ($pegawai) {
+            $countLapinhar  = Lapinhar::where('user_id', $pegawai->id)->count();
+            $countDpo       = Dpo::where('user_id', $pegawai->id)->count();
+            $countWna       = Wna::where('user_id', $pegawai->id)->count();
+            $countOrmas     = Ormas::where('user_id', $pegawai->id)->count();
+            $countPam       = PamSdo::where('user_id', $pegawai->id)->count();
+            $countJms       = JmsActivity::where('user_id', $pegawai->id)->count();
+            $countKerawanan = Kerawanan::where('user_id', $pegawai->id)->count();
+            $countJadwal    = JadwalKegiatan::where('user_id', $pegawai->id)->count();
+
+            $totalInput = $countLapinhar + $countDpo + $countWna + $countOrmas + $countPam + $countJms + $countKerawanan + $countJadwal;
+
+            $approvedCount = Lapinhar::where('user_id', $pegawai->id)->where('status_verifikasi', 'disetujui')->count()
+                + Dpo::where('user_id', $pegawai->id)->where('status_verifikasi', 'disetujui')->count()
+                + Wna::where('user_id', $pegawai->id)->where('status_verifikasi', 'disetujui')->count()
+                + Ormas::where('user_id', $pegawai->id)->where('status_verifikasi', 'disetujui')->count()
+                + PamSdo::where('user_id', $pegawai->id)->where('status_verifikasi', 'disetujui')->count()
+                + JmsActivity::where('user_id', $pegawai->id)->where('status_verifikasi', 'disetujui')->count()
+                + Kerawanan::where('user_id', $pegawai->id)->where('status_verifikasi', 'disetujui')->count();
+
+            $approvalRate = $totalInput > 0 ? round(($approvedCount / $totalInput) * 100, 1) : 0;
+
+            return (object)[
+                'name'           => $pegawai->name,
+                'nip'            => $pegawai->nip ?? '-',
+                'jabatan'        => $pegawai->jabatan ?? 'Staf Operasional',
+                'pangkat'        => $pegawai->pangkat_golongan ?? 'Ajun Jaksa',
+                'role'           => $pegawai->role,
+                'total_input'    => $totalInput,
+                'approved_count' => $approvedCount,
+                'approval_rate'  => $approvalRate,
+                'breakdown'      => [
+                    'lapinhar'  => $countLapinhar,
+                    'dpo'       => $countDpo,
+                    'wna'       => $countWna,
+                    'ormas'     => $countOrmas,
+                    'pam'       => $countPam,
+                    'jms'       => $countJms,
+                    'kerawanan' => $countKerawanan,
+                    'jadwal'    => $countJadwal,
+                ]
+            ];
+        })->sortByDesc('total_input')->values();
+
+        $periode = \Carbon\Carbon::now()->translatedFormat('d F Y');
+        $totalBerkasSemua = $users->sum('total_input');
+        $totalApprovedSemua = $users->sum('approved_count');
+
+        $pdf = Pdf::loadView('reports.user-stats-pdf', compact('users', 'periode', 'totalBerkasSemua', 'totalApprovedSemua'))
+            ->setPaper('a4', 'landscape');
+
+        return $pdf->stream('Laporan_Kinerja_Pegawai_Intelijen_' . date('Ymd') . '.pdf');
     }
 }

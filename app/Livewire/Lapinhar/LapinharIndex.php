@@ -3,10 +3,14 @@
 namespace App\Livewire\Lapinhar;
 
 use App\Models\Lapinhar;
+use App\Models\User;
+use App\Notifications\LaporanPetugasBaru;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\Attributes\Layout;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
 
 #[Layout('layouts.app')]
 class LapinharIndex extends Component
@@ -133,7 +137,19 @@ class LapinharIndex extends Component
         } else {
             $dataToSave['user_id'] = Auth::id();
             $dataToSave['status_verifikasi'] = 'pending';
-            Lapinhar::create($dataToSave);
+            $lapinhar = Lapinhar::create($dataToSave);
+
+            // Kirim Notifikasi ke Admin jika yang submit adalah petugas/staf atau user
+            $admins = User::where('role', 'admin')->get();
+            if ($admins->isNotEmpty()) {
+                Notification::send($admins, new LaporanPetugasBaru(
+                    'LAPINHAR',
+                    'No. ' . $this->nomor_surat . ' (' . $this->bidang . ')',
+                    Auth::user()->name,
+                    route('lapinhar.index')
+                ));
+            }
+
             session()->flash('message', 'Laporan berhasil dibuat.');
         }
 

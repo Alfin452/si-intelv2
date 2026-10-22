@@ -51,6 +51,61 @@
         </div>
         @endif
 
+        <!-- JMS Stats & Activity Chart -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+                <div class="bg-[#24382d] p-5 rounded-2xl shadow-lg border border-white/5 flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Total Kegiatan</p>
+                        <p class="text-2xl font-black text-white mt-1">{{ number_format($totalKegiatan ?? 0) }}</p>
+                        <p class="text-[11px] text-emerald-400 font-medium mt-0.5">Sesi Penyuluhan Hukum</p>
+                    </div>
+                    <div class="p-3 bg-emerald-500/10 rounded-xl text-emerald-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                    </div>
+                </div>
+
+                <div class="bg-[#24382d] p-5 rounded-2xl shadow-lg border border-white/5 flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Total Siswa Terjangkau</p>
+                        <p class="text-2xl font-black text-cyan-400 mt-1">{{ number_format($totalPeserta ?? 0) }}</p>
+                        <p class="text-[11px] text-cyan-300 font-medium mt-0.5">Audiens Pelajar</p>
+                    </div>
+                    <div class="p-3 bg-cyan-500/10 rounded-xl text-cyan-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    </div>
+                </div>
+
+                <div class="bg-[#24382d] p-5 rounded-2xl shadow-lg border border-white/5 flex items-center justify-between">
+                    <div>
+                        <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Laporan Terverifikasi</p>
+                        <p class="text-2xl font-black text-emerald-300 mt-1">{{ number_format($totalDisetujui ?? 0) }}</p>
+                        <p class="text-[11px] text-slate-400 font-medium mt-0.5">Disetujui Pimpinan</p>
+                    </div>
+                    <div class="p-3 bg-purple-500/10 rounded-xl text-purple-400">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mini Chart Card -->
+            <div class="lg:col-span-2 bg-[#24382d] p-5 rounded-2xl shadow-lg border border-white/5 flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                            Grafik Distribusi Peserta JMS per Sekolah
+                        </h3>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Perbandingan jumlah audiens siswa per lokasi kegiatan</p>
+                    </div>
+                    <span class="text-[10px] font-black uppercase tracking-wider px-2.5 py-1 bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 rounded-lg">Giat Terbaru</span>
+                </div>
+                <div class="relative w-full h-[180px] bg-[#1e2f25] rounded-xl p-2 border border-white/5" wire:ignore>
+                    <canvas id="jmsPesertaChart"></canvas>
+                </div>
+            </div>
+        </div>
+
         <div class="relative group">
             <div class="absolute inset-y-0 left-0 pl-5 flex items-center pointer-events-none">
                 <svg class="h-5 w-5 text-slate-500 group-focus-within:text-emerald-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -290,4 +345,67 @@
         </div>
     </div>
     @endif
+
+<script>
+    let jmsChartInstance = null;
+
+    function renderJmsChart() {
+        const ctx = document.getElementById('jmsPesertaChart');
+        if (!ctx) return;
+
+        if (jmsChartInstance) {
+            jmsChartInstance.destroy();
+        }
+
+        const labels = {!! json_encode($chartSekolah->pluck('nama_sekolah')->map(fn($s) => \Illuminate\Support\Str::limit($s, 16))->values()) !!};
+        const data = {!! json_encode($chartSekolah->pluck('jumlah_peserta')->values()) !!};
+
+        jmsChartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Peserta Siswa',
+                    data: data,
+                    backgroundColor: '#06b6d4',
+                    borderRadius: 6,
+                    borderWidth: 0,
+                    barPercentage: 0.55
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: '#182a20',
+                        titleColor: '#fff',
+                        bodyColor: '#cbd5e1',
+                        borderColor: 'rgba(255,255,255,0.1)',
+                        borderWidth: 1,
+                        padding: 10,
+                        cornerRadius: 8
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(255, 255, 255, 0.05)', drawBorder: false },
+                        ticks: { precision: 0, color: '#94a3b8', font: { size: 10 } },
+                        border: { display: false }
+                    },
+                    x: {
+                        grid: { display: false, drawBorder: false },
+                        ticks: { color: '#94a3b8', font: { size: 9, weight: 'bold' } },
+                        border: { display: false }
+                    }
+                }
+            }
+        });
+    }
+
+    document.addEventListener('livewire:initialized', renderJmsChart);
+    document.addEventListener('livewire:navigated', renderJmsChart);
+</script>
 </div>

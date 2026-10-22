@@ -3,11 +3,14 @@
 namespace App\Livewire\Wna;
 
 use App\Models\Wna;
+use App\Models\User;
+use App\Notifications\LaporanPetugasBaru;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Layout;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon; // 1. Penting: Import Carbon untuk manipulasi tanggal
 
@@ -167,6 +170,17 @@ class WnaIndex extends Component
         } else {
             $dataToSave['user_id'] = Auth::id();
             Wna::create($dataToSave);
+
+            $admins = User::where('role', 'admin')->get();
+            if ($admins->isNotEmpty()) {
+                Notification::send($admins, new LaporanPetugasBaru(
+                    'WNA',
+                    $this->nama_lengkap . ' (' . $this->negara_asal . ')',
+                    Auth::user()->name,
+                    route('wna.index')
+                ));
+            }
+
             session()->flash('message', 'Data WNA baru berhasil ditambahkan.');
         }
 

@@ -3,11 +3,14 @@
 namespace App\Livewire\Dpo;
 
 use App\Models\Dpo;
+use App\Models\User;
+use App\Notifications\LaporanPetugasBaru;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Layout;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 
 #[Layout('layouts.app')]
@@ -142,6 +145,17 @@ class DpoIndex extends Component
         } else {
             $dataToSave['user_id'] = Auth::id(); // Set pemilik data
             Dpo::create($dataToSave);
+
+            $admins = User::where('role', 'admin')->get();
+            if ($admins->isNotEmpty()) {
+                Notification::send($admins, new LaporanPetugasBaru(
+                    'DPO',
+                    $this->nama_lengkap . ' (' . $this->status_pencarian . ')',
+                    Auth::user()->name,
+                    route('dpo.index')
+                ));
+            }
+
             session()->flash('message', 'Buronan baru berhasil ditambahkan.');
         }
 

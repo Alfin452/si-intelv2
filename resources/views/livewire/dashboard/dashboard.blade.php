@@ -84,47 +84,63 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 animate-fade-in-up delay-200">
-            <div class="bg-[#24382d] rounded-[1.25rem] p-5 shadow-lg relative overflow-hidden border border-white/5">
-                <div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-50"></div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 animate-fade-in-up delay-200">
+            <div class="bg-[#24382d] rounded-2xl p-4 shadow-lg relative overflow-hidden border border-white/5">
                 <div class="relative z-10">
-                    <h3 class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-3">Total Lapinhar</h3>
+                    <h3 class="text-[9px] font-semibold text-slate-400 uppercase tracking-widest mb-2">Total Lapinhar</h3>
                     <div class="flex items-end justify-between">
-                        <span class="text-2xl font-semibold text-white">{{ number_format($totalLapinhar ?? 0) }}</span>
-                        <span class="text-[10px] font-medium text-emerald-400">+ Laporan</span>
+                        <span class="text-xl font-bold text-white">{{ number_format($totalLapinhar ?? 0) }}</span>
+                        <span class="text-[9px] font-medium text-blue-400">Berkas</span>
                     </div>
                 </div>
             </div>
 
-            <div class="bg-[#24382d] rounded-[1.25rem] p-5 shadow-lg relative overflow-hidden border border-white/5">
-                <div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-50"></div>
+            <div class="bg-[#24382d] rounded-2xl p-4 shadow-lg relative overflow-hidden border border-white/5">
                 <div class="relative z-10">
-                    <h3 class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-3">Buronan (DPO)</h3>
+                    <h3 class="text-[9px] font-semibold text-slate-400 uppercase tracking-widest mb-2">Buronan (DPO)</h3>
                     <div class="flex items-end justify-between">
-                        <span class="text-2xl font-semibold text-white">{{ number_format($totalDpo ?? 0) }}</span>
-                        <span class="text-[10px] font-medium text-rose-400">Target</span>
+                        <span class="text-xl font-bold text-white">{{ number_format($totalDpo ?? 0) }}</span>
+                        <span class="text-[9px] font-medium text-rose-400">Target</span>
                     </div>
                 </div>
             </div>
 
-            <div class="bg-[#24382d] rounded-[1.25rem] p-5 shadow-lg relative overflow-hidden border border-white/5">
-                <div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-50"></div>
+            <div class="bg-[#24382d] rounded-2xl p-4 shadow-lg relative overflow-hidden border border-white/5">
                 <div class="relative z-10">
-                    <h3 class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-3">Ormas Aktif</h3>
+                    <h3 class="text-[9px] font-semibold text-slate-400 uppercase tracking-widest mb-2">Ormas Aktif</h3>
                     <div class="flex items-end justify-between">
-                        <span class="text-2xl font-semibold text-white">{{ number_format($totalOrmas ?? 0) }}</span>
-                        <span class="text-[10px] font-medium text-emerald-400">+ Lembaga</span>
+                        <span class="text-xl font-bold text-white">{{ number_format($totalOrmas ?? 0) }}</span>
+                        <span class="text-[9px] font-medium text-indigo-400">Lembaga</span>
                     </div>
                 </div>
             </div>
 
-            <div class="bg-[#24382d] rounded-[1.25rem] p-5 shadow-lg relative overflow-hidden border border-white/5">
-                <div class="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-50"></div>
+            <div class="bg-[#24382d] rounded-2xl p-4 shadow-lg relative overflow-hidden border border-white/5">
                 <div class="relative z-10">
-                    <h3 class="text-[10px] font-semibold text-slate-400 uppercase tracking-widest mb-3">Pengawasan WNA</h3>
+                    <h3 class="text-[9px] font-semibold text-slate-400 uppercase tracking-widest mb-2">Pengawasan WNA</h3>
                     <div class="flex items-end justify-between">
-                        <span class="text-2xl font-semibold text-white">{{ number_format($totalWna ?? 0) }}</span>
-                        <span class="text-[10px] font-medium text-emerald-400">+ Orang</span>
+                        <span class="text-xl font-bold text-white">{{ number_format($totalWna ?? 0) }}</span>
+                        <span class="text-[9px] font-medium text-amber-400">Orang</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#24382d] rounded-2xl p-4 shadow-lg relative overflow-hidden border border-white/5">
+                <div class="relative z-10">
+                    <h3 class="text-[9px] font-semibold text-slate-400 uppercase tracking-widest mb-2">Titik Kerawanan</h3>
+                    <div class="flex items-end justify-between">
+                        <span class="text-xl font-bold text-white">{{ number_format($totalKerawanan ?? 0) }}</span>
+                        <span class="text-[9px] font-medium text-teal-400">Lokasi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#24382d] rounded-2xl p-4 shadow-lg relative overflow-hidden border border-white/5">
+                <div class="relative z-10">
+                    <h3 class="text-[9px] font-semibold text-slate-400 uppercase tracking-widest mb-2">Agenda Kegiatan</h3>
+                    <div class="flex items-end justify-between">
+                        <span class="text-xl font-bold text-white">{{ number_format($totalJadwal ?? 0) }}</span>
+                        <span class="text-[9px] font-medium text-purple-400">Jadwal</span>
                     </div>
                 </div>
             </div>
@@ -133,19 +149,35 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-fade-in-up delay-300">
             
             <div class="lg:col-span-2 bg-[#24382d] rounded-[1.25rem] p-6 shadow-lg border border-white/5 flex flex-col">
-                <div class="flex justify-between items-center mb-6">
-                    <h3 class="text-[15px] font-medium text-white">Grafik Pemetaan Intelijen</h3>
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="text-[15px] font-bold text-white">Grafik Pemetaan & Kegiatan</h3>
+                            <span id="activeChartBadge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 uppercase tracking-wider">Semua Modul</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 mt-1">Dinamika kegiatan intelijen Kejari Banjarmasin</p>
+                    </div>
                     
-                    <form action="{{ route('reports.pemetaan') }}" method="POST" id="formCetakPemetaan" class="m-0">
-                        @csrf
-                        <input type="hidden" name="chart_image" id="chart_image_input">
-                        <button type="button" onclick="submitCetakPemetaan()" class="text-xs text-slate-300 hover:text-white flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-lg border border-white/5 transition">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-                            Export PDF
-                        </button>
-                    </form>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex p-1 bg-[#182a20] rounded-xl border border-white/5 text-[11px] font-bold">
+                            <button type="button" onclick="switchIntelChart('overview')" id="btn-chart-overview" class="chart-tab-btn active px-3 py-1.5 rounded-lg transition-all text-white bg-emerald-600 shadow-sm">Semua</button>
+                            <button type="button" onclick="switchIntelChart('kerawanan')" id="btn-chart-kerawanan" class="chart-tab-btn px-3 py-1.5 rounded-lg transition-all text-slate-400 hover:text-white">Kerawanan</button>
+                            <button type="button" onclick="switchIntelChart('jadwal')" id="btn-chart-jadwal" class="chart-tab-btn px-3 py-1.5 rounded-lg transition-all text-slate-400 hover:text-white">Jadwal</button>
+                            <button type="button" onclick="switchIntelChart('jms')" id="btn-chart-jms" class="chart-tab-btn px-3 py-1.5 rounded-lg transition-all text-slate-400 hover:text-white">JMS</button>
+                            <button type="button" onclick="switchIntelChart('pam')" id="btn-chart-pam" class="chart-tab-btn px-3 py-1.5 rounded-lg transition-all text-slate-400 hover:text-white">PAM SDO</button>
+                        </div>
+
+                        <form action="{{ route('reports.pemetaan') }}" method="POST" id="formCetakPemetaan" class="m-0">
+                            @csrf
+                            <input type="hidden" name="chart_image" id="chart_image_input">
+                            <button type="button" onclick="submitCetakPemetaan()" title="Export PDF Grafik" class="text-xs text-slate-300 hover:text-white flex items-center gap-2 bg-white/5 hover:bg-white/10 px-3 py-2 rounded-xl border border-white/5 transition">
+                                <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                                <span class="hidden sm:inline">Export PDF</span>
+                            </button>
+                        </form>
+                    </div>
                 </div>
-                <div class="flex-1 relative min-h-[260px] w-full bg-white rounded-lg p-2" wire:ignore>
+                <div class="flex-1 relative min-h-[280px] w-full bg-[#1e2f25] rounded-xl p-3 border border-white/5" wire:ignore>
                     <canvas id="intelChart"></canvas>
                 </div>
             </div>
@@ -205,74 +237,110 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-fade-in-up delay-300">
 
-            <div class="lg:col-span-2 bg-[#24382d] rounded-[1.25rem] p-6 shadow-lg border border-white/5">
-                <div class="flex justify-between items-center mb-6">
+            <!-- 1. Aktivitas Intelijen Terbaru -->
+            <div class="bg-[#24382d] rounded-[1.25rem] p-6 shadow-lg border border-white/5 flex flex-col">
+                <div class="flex justify-between items-center mb-5">
                     <div>
-                        <h3 class="text-[15px] font-medium text-white">Aktivitas Intelijen Terbaru</h3>
-                        <p class="text-[11px] text-slate-400 mt-1">Laporan & data terbaru dari seluruh modul sistem.</p>
+                        <h3 class="text-[15px] font-bold text-white flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            Aktivitas Terbaru
+                        </h3>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Laporan terkini seluruh modul</p>
                     </div>
-                    <a href="{{ route('logs.index') }}" wire:navigate class="text-[10px] font-medium text-slate-300 bg-white/5 hover:bg-white/10 px-3 py-2 rounded-lg transition flex items-center gap-1">
-                        See Activity <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    <a href="{{ route('logs.index') }}" wire:navigate class="text-[10px] font-medium text-slate-300 bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-lg transition flex items-center gap-1">
+                        Log <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                     </a>
                 </div>
                 
-                <div class="space-y-2">
+                <div class="space-y-2 flex-1">
                     @if(isset($latestActivities) && count($latestActivities) > 0)
                         @foreach($latestActivities as $item)
-                        <a href="{{ $item->url }}" wire:navigate class="flex flex-col sm:flex-row sm:items-center justify-between p-3 sm:p-4 hover:bg-white/5 rounded-xl transition cursor-pointer gap-4 group">
-                            <div class="flex items-center gap-4 w-full sm:w-1/3">
-                                <div class="flex items-center w-24 shrink-0">
-                                    @if($item->status == 'disetujui')
-                                        <div class="flex items-center gap-2 bg-emerald-500/10 px-2 py-1 rounded-full border border-emerald-500/20">
-                                            <div class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.8)]"></div>
-                                            <span class="text-[10px] text-emerald-300 font-medium">Disetujui</span>
-                                        </div>
-                                    @elseif($item->status == 'ditolak')
-                                        <div class="flex items-center gap-2 bg-rose-500/10 px-2 py-1 rounded-full border border-rose-500/20">
-                                            <div class="w-1.5 h-1.5 rounded-full bg-rose-400 shadow-[0_0_8px_rgba(244,63,94,0.8)]"></div>
-                                            <span class="text-[10px] text-rose-300 font-medium">Ditolak</span>
-                                        </div>
-                                    @else
-                                        <div class="flex items-center gap-2 bg-amber-500/10 px-2 py-1 rounded-full border border-amber-500/20">
-                                            <div class="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]"></div>
-                                            <span class="text-[10px] text-amber-300 font-medium">Pending</span>
-                                        </div>
-                                    @endif
-                                </div>
-                                <div>
-                                    <p class="text-[13px] font-medium text-slate-200 truncate w-32 sm:w-auto">{{ $item->judul }}</p>
-                                    <p class="text-[10px] text-slate-400">{{ \Carbon\Carbon::parse($item->tanggal)->diffForHumans() }}</p>
+                        <a href="{{ $item->url }}" wire:navigate class="flex items-center justify-between p-2.5 hover:bg-white/5 rounded-xl transition cursor-pointer gap-2 group border border-transparent hover:border-white/5">
+                            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                                <span class="text-[9px] font-black tracking-wider {{ $item->warna }} bg-white/5 px-2 py-1 rounded-md shrink-0 uppercase">
+                                    {{ substr($item->modul, 0, 4) }}
+                                </span>
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-[12px] font-medium text-slate-200 truncate group-hover:text-emerald-300 transition">{{ $item->judul }}</p>
+                                    <p class="text-[10px] text-slate-400 truncate">{{ \Carbon\Carbon::parse($item->tanggal)->diffForHumans() }}</p>
                                 </div>
                             </div>
                             
-                            <div class="flex-1 w-full sm:w-auto">
-                                <p class="text-[12px] font-medium text-slate-300 truncate">{{ $item->deskripsi }}</p>
-                                <p class="text-[10px] text-slate-500 mt-0.5 group-hover:text-slate-400 transition-colors">Data Masuk</p>
-                            </div>
-                            
-                            <div class="flex justify-between w-full sm:w-auto sm:justify-end items-center gap-4 shrink-0">
-                                <span class="text-[10px] font-black tracking-widest {{ $item->warna }} bg-white/5 px-2 py-1 rounded-md">{{ $item->modul }}</span>
-                                <div class="text-slate-500 group-hover:text-white transition p-1">
-                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg>
-                                </div>
+                            <div class="shrink-0 text-right">
+                                @if($item->status == 'disetujui')
+                                    <span class="text-[9px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">Disetujui</span>
+                                @elseif($item->status == 'ditolak')
+                                    <span class="text-[9px] font-bold text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded-full border border-rose-500/20">Ditolak</span>
+                                @else
+                                    <span class="text-[9px] font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">Pending</span>
+                                @endif
                             </div>
                         </a>
                         @endforeach
                     @else
-                        <div class="text-center py-8">
-                            <p class="text-[12px] text-slate-400">Belum ada aktivitas terbaru di sistem.</p>
+                        <div class="flex flex-col items-center justify-center h-full text-slate-500 space-y-2 py-8">
+                            <p class="text-[11px] text-slate-400">Belum ada aktivitas terbaru di sistem.</p>
                         </div>
                     @endif
                 </div>
             </div>
 
+            <!-- 2. Agenda Kegiatan Mendatang (Jadwal) -->
             <div class="bg-[#24382d] rounded-[1.25rem] p-6 shadow-lg border border-white/5 flex flex-col">
-                <div class="mb-6">
-                    <h3 class="text-[15px] font-medium text-white flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
-                        Early Warning System
-                    </h3>
-                    <p class="text-[11px] text-slate-400 mt-1">Peringatan ambang batas waktu (H-30) seluruh modul intelijen.</p>
+                <div class="flex justify-between items-center mb-5">
+                    <div>
+                        <h3 class="text-[15px] font-bold text-white flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
+                            Agenda Kegiatan
+                        </h3>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Jadwal intelijen terdekat</p>
+                    </div>
+                    <a href="{{ route('jadwal.index') }}" wire:navigate class="text-[10px] font-medium text-slate-300 bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-lg transition flex items-center gap-1">
+                        Semua <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+
+                <div class="space-y-2.5 flex-1">
+                    @if(isset($upcomingJadwals) && $upcomingJadwals->count() > 0)
+                        @foreach($upcomingJadwals as $jadwal)
+                        <a href="{{ route('jadwal.index') }}" wire:navigate class="p-2.5 bg-[#1e2f25] hover:bg-white/5 rounded-xl border border-white/5 transition flex items-center gap-3 group">
+                            <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex flex-col items-center justify-center shrink-0 text-center">
+                                <span class="text-[13px] font-black text-purple-300 leading-none">{{ \Carbon\Carbon::parse($jadwal->tanggal_kegiatan)->format('d') }}</span>
+                                <span class="text-[8px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">{{ \Carbon\Carbon::parse($jadwal->tanggal_kegiatan)->translatedFormat('M') }}</span>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-[12px] font-bold text-slate-200 truncate group-hover:text-purple-300 transition">{{ $jadwal->nama_kegiatan }}</p>
+                                <p class="text-[10px] text-slate-400 truncate mt-0.5">{{ $jadwal->lokasi }}</p>
+                            </div>
+                            <div class="shrink-0 text-right">
+                                <span class="text-[8px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider {{ $jadwal->status === 'berlangsung' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-blue-500/20 text-blue-300 border border-blue-500/30' }}">
+                                    {{ $jadwal->status }}
+                                </span>
+                                <span class="block text-[9px] text-slate-400 mt-1 font-mono">{{ \Carbon\Carbon::parse($jadwal->jam_mulai)->format('H:i') }} WITA</span>
+                            </div>
+                        </a>
+                        @endforeach
+                    @else
+                        <div class="flex flex-col items-center justify-center h-full text-slate-500 space-y-2 py-8">
+                            <svg class="w-8 h-8 opacity-40 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 002-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <p class="text-[11px] italic text-slate-400 text-center">Belum ada agenda terdekat.<br><a href="{{ route('jadwal.index') }}" wire:navigate class="text-emerald-400 hover:underline">Tambah jadwal kegiatan &rarr;</a></p>
+                        </div>
+                    @endif
+                </div>
+            </div>
+
+            <!-- 3. Early Warning System -->
+            <div class="bg-[#24382d] rounded-[1.25rem] p-6 shadow-lg border border-white/5 flex flex-col">
+                <div class="mb-5 flex justify-between items-center">
+                    <div>
+                        <h3 class="text-[15px] font-bold text-white flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                            Early Warning System
+                        </h3>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Ambang batas waktu (H-30)</p>
+                    </div>
                 </div>
                 
                 <div class="space-y-2 flex-1">
@@ -283,39 +351,39 @@
                             $isExpired = $sisaHari < 0;
                         @endphp
                         <a href="{{ $warning->url }}" wire:navigate class="flex items-center justify-between p-2.5 hover:bg-white/5 rounded-xl transition group border border-transparent hover:border-white/5">
-                            <div class="flex items-center gap-3">
-                                <div class="w-9 h-9 rounded-xl flex items-center justify-center text-[9px] font-black border tracking-wider shrink-0 {{ $warning->badge }}">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-8 h-8 rounded-lg flex items-center justify-center text-[8px] font-black border tracking-wider shrink-0 {{ $warning->badge }}">
                                     {{ substr($warning->modul, 0, 3) }}
                                 </div>
-                                <div class="overflow-hidden">
-                                    <p class="text-[13px] font-semibold text-slate-200 truncate max-w-[120px] sm:max-w-[150px]">{{ $warning->nama }}</p>
-                                    <p class="text-[10px] text-slate-400 truncate max-w-[120px]">{{ $warning->sub_text }}</p>
+                                <div class="overflow-hidden min-w-0">
+                                    <p class="text-[12px] font-semibold text-slate-200 truncate group-hover:text-rose-300 transition">{{ $warning->nama }}</p>
+                                    <p class="text-[10px] text-slate-400 truncate">{{ $warning->sub_text }}</p>
                                 </div>
                             </div>
                             <div class="text-right shrink-0">
                                 @if($isExpired)
-                                    <p class="text-[12px] font-bold text-rose-400 animate-pulse">Expired</p>
+                                    <p class="text-[11px] font-bold text-rose-400 animate-pulse">Expired</p>
                                 @elseif($sisaHari == 0)
-                                    <p class="text-[12px] font-bold text-amber-400">Hari Ini!</p>
+                                    <p class="text-[11px] font-bold text-amber-400">Hari Ini!</p>
                                 @else
-                                    <p class="text-[12px] font-bold text-emerald-400">{{ intval($sisaHari) }} Hari</p>
+                                    <p class="text-[11px] font-bold text-emerald-400">{{ intval($sisaHari) }} Hari</p>
                                 @endif
-                                <span class="text-[9px] text-slate-500 font-bold uppercase tracking-wider block mt-0.5">{{ $warning->modul }}</span>
+                                <span class="text-[8px] text-slate-500 font-bold uppercase tracking-wider block mt-0.5">{{ $warning->modul }}</span>
                             </div>
                         </a>
                         @endforeach
                     @else
-                        <div class="flex flex-col items-center justify-center h-full text-slate-500 space-y-2 pb-6">
+                        <div class="flex flex-col items-center justify-center h-full text-slate-500 space-y-2 py-8">
                             <svg class="w-8 h-8 opacity-40 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                             </svg>
-                            <p class="text-[11px] italic text-slate-400">Semua batas waktu aman.<br>Tidak ada deadline mendesak.</p>
+                            <p class="text-[11px] italic text-slate-400 text-center">Semua batas waktu aman.<br>Tidak ada deadline mendesak.</p>
                         </div>
                     @endif
                 </div>
 
-                <div class="mt-4 pt-4 border-t border-white/5 text-center sm:text-left">
-                    <span class="text-[9px] text-slate-500 font-black uppercase tracking-[0.2em]">Monitoring Kejari Banjarmasin</span>
+                <div class="mt-4 pt-3 border-t border-white/5 text-center sm:text-left">
+                    <span class="text-[8px] text-slate-500 font-black uppercase tracking-[0.2em]">Monitoring Kejari Banjarmasin</span>
                 </div>
             </div>
 
@@ -433,10 +501,169 @@
         </div>
     </div>
     @endif
-</div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
+    let intelChartInstance = null;
+    let activeChartMode = 'overview';
+
+    const chartDatasets = {
+        overview: {
+            title: 'Semua Modul',
+            type: 'bar',
+            labels: ['Lapinhar', 'DPO', 'Ormas', 'WNA', 'PAM SDO', 'JMS', 'Kerawanan', 'Jadwal'],
+            data: [
+                {{ ($chartData['lapinhar_pending'] ?? 0) + ($chartData['lapinhar_selesai'] ?? 0) }},
+                {{ ($chartData['dpo_buron'] ?? 0) + ($chartData['dpo_tertangkap'] ?? 0) }},
+                {{ ($chartData['ormas_waspada'] ?? 0) + ($chartData['ormas_dibekukan'] ?? 0) }},
+                {{ ($chartData['wna_warning'] ?? 0) + ($chartData['wna_aman'] ?? 0) }},
+                {{ ($chartData['pam_berjalan'] ?? 0) + ($chartData['pam_selesai'] ?? 0) }},
+                {{ ($chartData['jms_terjadwal'] ?? 0) + ($chartData['jms_terlaksana'] ?? 0) }},
+                {{ $totalKerawanan ?? 0 }},
+                {{ $totalJadwal ?? 0 }}
+            ],
+            backgroundColor: [
+                '#5e61ff', '#34d399', '#f43f5e', '#eab308', '#a855f7', '#0ea5e9', '#14b8a6', '#8b5cf6'
+            ]
+        },
+        kerawanan: {
+            title: 'Tingkat Kerawanan',
+            type: 'bar',
+            labels: ['Rawan Tinggi', 'Rawan Sedang', 'Rawan Rendah'],
+            data: [
+                {{ $chartData['kerawanan_tinggi'] ?? 0 }},
+                {{ $chartData['kerawanan_sedang'] ?? 0 }},
+                {{ $chartData['kerawanan_rendah'] ?? 0 }}
+            ],
+            backgroundColor: ['#ef4444', '#f59e0b', '#10b981']
+        },
+        jadwal: {
+            title: 'Status Jadwal Kegiatan',
+            type: 'bar',
+            labels: ['Terjadwal', 'Sedang Berlangsung', 'Selesai'],
+            data: [
+                {{ $chartData['jadwal_terjadwal'] ?? 0 }},
+                {{ $chartData['jadwal_berlangsung'] ?? 0 }},
+                {{ $chartData['jadwal_selesai'] ?? 0 }}
+            ],
+            backgroundColor: ['#3b82f6', '#10b981', '#64748b']
+        },
+        jms: {
+            title: 'Peserta Edukasi JMS',
+            type: 'bar',
+            labels: {!! json_encode($jmsList->pluck('nama_sekolah')->map(fn($s) => \Illuminate\Support\Str::limit($s, 15))->values()) !!},
+            data: {!! json_encode($jmsList->pluck('jumlah_peserta')->values()) !!},
+            backgroundColor: '#0ea5e9'
+        },
+        pam: {
+            title: 'Kategori PAM SDO',
+            type: 'doughnut',
+            labels: {!! json_encode(array_map('strtoupper', array_keys($pamCategories))) !!},
+            data: {!! json_encode(array_values($pamCategories)) !!},
+            backgroundColor: ['#a855f7', '#06b6d4', '#f59e0b', '#ec4899', '#10b981']
+        }
+    };
+
+    function switchIntelChart(mode) {
+        if (!chartDatasets[mode]) return;
+        activeChartMode = mode;
+
+        // Update button states
+        document.querySelectorAll('.chart-tab-btn').forEach(btn => {
+            btn.classList.remove('active', 'text-white', 'bg-emerald-600', 'shadow-sm');
+            btn.classList.add('text-slate-400');
+        });
+
+        const activeBtn = document.getElementById('btn-chart-' + mode);
+        if (activeBtn) {
+            activeBtn.classList.add('active', 'text-white', 'bg-emerald-600', 'shadow-sm');
+            activeBtn.classList.remove('text-slate-400');
+        }
+
+        const badge = document.getElementById('activeChartBadge');
+        if (badge) {
+            badge.innerText = chartDatasets[mode].title;
+        }
+
+        renderIntelChart(mode);
+    }
+
+    function renderIntelChart(mode) {
+        const ctx = document.getElementById('intelChart');
+        if (!ctx) return;
+
+        if (intelChartInstance) {
+            intelChartInstance.destroy();
+        }
+
+        const config = chartDatasets[mode];
+        const isDoughnut = config.type === 'doughnut';
+
+        intelChartInstance = new Chart(ctx, {
+            type: config.type,
+            data: {
+                labels: config.labels,
+                datasets: [{
+                    label: config.title,
+                    data: config.data,
+                    backgroundColor: config.backgroundColor,
+                    borderRadius: isDoughnut ? 0 : 6,
+                    borderWidth: isDoughnut ? 2 : 0,
+                    borderColor: '#1e2f25',
+                    barPercentage: 0.6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: isDoughnut,
+                        position: 'bottom',
+                        labels: {
+                            color: '#cbd5e1',
+                            font: { size: 10, weight: 'bold' },
+                            padding: 12
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: '#182a20',
+                        titleColor: '#fff',
+                        bodyColor: '#cbd5e1',
+                        borderColor: 'rgba(255,255,255,0.1)',
+                        borderWidth: 1,
+                        padding: 10,
+                        cornerRadius: 8
+                    }
+                },
+                scales: isDoughnut ? {} : {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.05)',
+                            drawBorder: false,
+                        },
+                        ticks: {
+                            precision: 0,
+                            color: '#94a3b8',
+                            font: { size: 11 },
+                            padding: 10
+                        },
+                        border: { display: false }
+                    },
+                    x: {
+                        grid: { display: false, drawBorder: false },
+                        ticks: {
+                            color: '#94a3b8',
+                            font: { size: 10, weight: 'bold' },
+                            padding: 8
+                        },
+                        border: { display: false }
+                    }
+                }
+            }
+        });
+    }
+
     function submitCetakPemetaan() {
         const canvas = document.getElementById('intelChart'); 
         if (canvas) {
@@ -448,94 +675,11 @@
         }
     }
 
-    document.addEventListener('livewire:initialized', () => {
-        const ctx = document.getElementById('intelChart');
-        if(ctx) {
-            const chartCtx = ctx.getContext('2d');
-            
-            // Susunan Warna persis dengan urutan Menunggu Verifikasi
-            // Urutan: Lapinhar, DPO, Ormas, WNA, PAM SDO, JMS
-            const barColors = [
-                '#5e61ff', // Lapinhar
-                '#34d399', // DPO
-                '#f43f5e', // Ormas
-                '#eab308', // WNA
-                '#a855f7', // PAM SDO
-                '#0ea5e9'  // JMS
-            ];
+    function initAllDashboardCharts() {
+        renderIntelChart(activeChartMode);
+    }
 
-            new Chart(ctx, {
-                type: 'bar', // Mengubah chart dari 'line' menjadi 'bar'
-                data: {
-                    // Urutan Label juga disesuaikan
-                    labels: ['Lapinhar', 'DPO', 'Ormas', 'WNA', 'PAM SDO', 'JMS'],
-                    datasets: [
-                        {
-                            label: 'Total Data Intelijen',
-                            data: [
-                                // Menjumlahkan data Proses + Selesai agar jadi 1 bar per kategori
-                                {{ ($chartData['lapinhar_pending'] ?? 0) + ($chartData['lapinhar_selesai'] ?? 0) }},
-                                {{ ($chartData['dpo_buron'] ?? 0) + ($chartData['dpo_tertangkap'] ?? 0) }},
-                                {{ ($chartData['ormas_waspada'] ?? 0) + ($chartData['ormas_dibekukan'] ?? 0) }},
-                                {{ ($chartData['wna_warning'] ?? 0) + ($chartData['wna_aman'] ?? 0) }},
-                                {{ ($chartData['pam_berjalan'] ?? 0) + ($chartData['pam_selesai'] ?? 0) }},
-                                {{ ($chartData['jms_terjadwal'] ?? 0) + ($chartData['jms_terlaksana'] ?? 0) }}
-                            ],
-                            backgroundColor: barColors,
-                            borderRadius: 6, // Biar ujung batangnya sedikit melengkung dan modern
-                            borderWidth: 0,
-                            barPercentage: 0.6 // Mengatur ketebalan batang
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { 
-                            display: false // Disembunyikan karena warna batangnya sudah mewakili label di bawah
-                        },
-                        tooltip: {
-                            backgroundColor: '#1e2f25',
-                            titleColor: '#fff',
-                            bodyColor: '#cbd5e1',
-                            borderColor: 'rgba(255,255,255,0.1)',
-                            borderWidth: 1,
-                            padding: 10,
-                            displayColors: false,
-                            cornerRadius: 8
-                        }
-                    },
-                    scales: {
-                        y: { 
-                            beginAtZero: true,
-                            grid: {
-                                color: 'rgba(255, 255, 255, 0.05)',
-                                drawBorder: false,
-                            },
-                            ticks: { 
-                                precision: 0,
-                                color: '#64748b',
-                                font: { size: 11 },
-                                padding: 10
-                            },
-                            border: { display: false }
-                        },
-                        x: {
-                            grid: {
-                                display: false,
-                                drawBorder: false,
-                            },
-                            ticks: {
-                                color: '#64748b',
-                                font: { size: 11, weight: 'bold' },
-                                padding: 10
-                            },
-                            border: { display: false }
-                        }
-                    }
-                }
-            });
-        }
-    });
+    document.addEventListener('livewire:initialized', initAllDashboardCharts);
+    document.addEventListener('livewire:navigated', initAllDashboardCharts);
 </script>
+</div>

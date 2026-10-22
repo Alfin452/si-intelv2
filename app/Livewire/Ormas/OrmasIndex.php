@@ -3,11 +3,14 @@
 namespace App\Livewire\Ormas;
 
 use App\Models\Ormas;
+use App\Models\User;
+use App\Notifications\LaporanPetugasBaru;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Layout;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon; // <--- Import Carbon
 
@@ -161,6 +164,17 @@ class OrmasIndex extends Component
         } else {
             $dataToSave['user_id'] = Auth::id();
             Ormas::create($dataToSave);
+
+            $admins = User::where('role', 'admin')->get();
+            if ($admins->isNotEmpty()) {
+                Notification::send($admins, new LaporanPetugasBaru(
+                    'ORMAS',
+                    $this->nama_organisasi . ' (' . $this->status_pengawasan . ')',
+                    Auth::user()->name,
+                    route('ormas.index')
+                ));
+            }
+
             session()->flash('message', 'Data Ormas baru berhasil ditambahkan.');
         }
 

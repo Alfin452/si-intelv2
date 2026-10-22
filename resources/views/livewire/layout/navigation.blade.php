@@ -6,9 +6,11 @@ use App\Models\User;
 use App\Models\Lapinhar;
 use App\Models\Wna;
 use App\Models\Ormas;
-// use App\Models\Dpo; // Uncomment jika model sudah ada
-// use App\Models\PamSdo;
-// use App\Models\Jms;
+use App\Models\Dpo;
+use App\Models\PamSdo;
+use App\Models\JmsActivity;
+use App\Models\Kerawanan;
+use App\Models\JadwalKegiatan;
 
 new class extends Component {
     public function with(): array
@@ -20,9 +22,11 @@ new class extends Component {
             'notif_lapinhar' => $isAdmin ? Lapinhar::where('status_verifikasi', 'pending')->count() : 0,
             'notif_wna'      => $isAdmin ? Wna::where('status_verifikasi', 'pending')->count() : 0,
             'notif_ormas'    => $isAdmin ? Ormas::where('status_verifikasi', 'pending')->count() : 0,
-            'notif_dpo'      => 0, 
-            'notif_pamsdo'   => 0,
-            'notif_jms'      => 0,
+            'notif_dpo'      => $isAdmin ? Dpo::where('status_verifikasi', 'pending')->count() : 0, 
+            'notif_pamsdo'   => $isAdmin ? PamSdo::where('status_verifikasi', 'pending')->count() : 0,
+            'notif_jms'      => $isAdmin ? JmsActivity::where('status_verifikasi', 'pending')->count() : 0,
+            'notif_kerawanan'=> $isAdmin ? Kerawanan::where('status_verifikasi', 'pending')->count() : 0,
+            'notif_jadwal'   => JadwalKegiatan::where('status', 'terjadwal')->whereDate('tanggal_kegiatan', '>=', now()->toDateString())->count(),
         ];
     }
 
@@ -136,6 +140,22 @@ new class extends Component {
                 </span>
                 @endif
             </a>
+
+            <a href="{{ route('kerawanan.index') }}" wire:navigate
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group relative
+               {{ request()->routeIs('kerawanan.*') ? 'text-white bg-white/5' : 'text-slate-400 hover:text-white hover:bg-white/5' }}">
+                <svg class="w-5 h-5 shrink-0 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span x-show="sidebarOpen" class="text-xs font-bold tracking-wide flex-1">Peta Kerawanan</span>
+
+                @if($notif_kerawanan > 0)
+                <span x-show="sidebarOpen" class="bg-rose-500 text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg shadow-rose-500/40 animate-pulse">
+                    {{ $notif_kerawanan }}
+                </span>
+                @endif
+            </a>
         </div>
 
         <div class="space-y-1">
@@ -173,14 +193,38 @@ new class extends Component {
                 </span>
                 @endif
             </a>
+
+            <a href="{{ route('jadwal.index') }}" wire:navigate
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group relative
+               {{ request()->routeIs('jadwal.*') ? 'text-white bg-white/5' : 'text-slate-400 hover:text-white hover:bg-white/5' }}">
+                <svg class="w-5 h-5 shrink-0 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 002-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span x-show="sidebarOpen" class="text-xs font-bold tracking-wide flex-1">Jadwal Kegiatan</span>
+
+                @if($notif_jadwal > 0)
+                <span x-show="sidebarOpen" class="bg-purple-500 text-white text-[10px] font-black px-2 py-0.5 rounded shadow-lg shadow-purple-500/40 animate-pulse">
+                    {{ $notif_jadwal }}
+                </span>
+                @endif
+            </a>
         </div>
 
-        @if(auth()->user()->role === 'admin')
         <div class="space-y-1">
             <div x-show="sidebarOpen" class="px-2 mb-2 flex items-center">
-                <span class="text-[9px] font-black text-emerald-500 uppercase tracking-widest italic">Sistem & Kontrol</span>
+                <span class="text-[9px] font-black text-emerald-500 uppercase tracking-widest italic">Sistem & Monitoring</span>
             </div>
 
+            <a href="{{ route('monitoring.index') }}" wire:navigate
+                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group relative
+               {{ request()->routeIs('monitoring.*') ? 'text-white bg-white/5' : 'text-slate-400 hover:text-white hover:bg-white/5' }}">
+                <svg class="w-5 h-5 shrink-0 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+                <span x-show="sidebarOpen" class="text-xs font-bold tracking-wide flex-1">Monitoring & Kinerja</span>
+            </a>
+
+            @if(auth()->user()->role === 'admin')
             <a href="{{ route('users.index') }}" wire:navigate
                 class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group relative
                {{ request()->routeIs('users.*') ? 'text-white bg-white/5' : 'text-slate-400 hover:text-white hover:bg-white/5' }}">
@@ -198,8 +242,8 @@ new class extends Component {
                 </svg>
                 <span x-show="sidebarOpen" class="text-xs font-bold tracking-wide">Log Aktivitas</span>
             </a>
+            @endif
         </div>
-        @endif
     </div>
 
     <div class="p-5 border-t border-white/5 shrink-0 bg-[#0f1c15]">

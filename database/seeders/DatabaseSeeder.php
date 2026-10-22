@@ -9,6 +9,8 @@ use App\Models\Wna;
 use App\Models\Ormas;
 use App\Models\PamSdo;
 use App\Models\JmsActivity;
+use App\Models\Kerawanan;
+use App\Models\JadwalKegiatan;
 use App\Models\PeriodePelaporan;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -328,6 +330,139 @@ class DatabaseSeeder extends Seeder
 
         foreach ($jmsList as $data) {
             JmsActivity::create($data);
+        }
+
+        // 9. SEEDER KERAWANAN WILAYAH (PETA INTELIJEN BANJARMASIN)
+        $kerawanans = [
+            [
+                'user_id' => $staff1->id,
+                'status_verifikasi' => 'disetujui',
+                'kecamatan' => 'Banjarmasin Tengah',
+                'latitude' => -3.31940000,
+                'longitude' => 114.59080000,
+                'alamat_spesifik' => 'Kawasan Pasar Sudimampir & Dermaga Klotok',
+                'bidang' => 'Ekonomi & Keuangan',
+                'potensi_ancaman' => 'Fluktuasi harga komoditas pokok pangan dan potensi pungutan liar di area bongkar muat logistik pelabuhan rakyat.',
+                'sumber_informasi' => 'Asosiasi Pedagang Pasar & Pantauan Lapangan Intelijen',
+                'tingkat_rawan' => 'sedang',
+                'upaya_pencegahan' => 'Koordinasi bersama Dinas Perdagangan dan Satgas Pangan untuk sidak stabilisasi harga.',
+            ],
+            [
+                'user_id' => $staff2->id,
+                'status_verifikasi' => 'disetujui',
+                'kecamatan' => 'Banjarmasin Barat',
+                'latitude' => -3.31450000,
+                'longitude' => 114.56830000,
+                'alamat_spesifik' => 'Dermaga Pelabuhan Trisakti & Kawasan Pergudangan',
+                'bidang' => 'Pertahanan & Keamanan',
+                'potensi_ancaman' => 'Penyelundupan barang ilegal tanpa cukai dan masuknya zat terlarang melalui kontainer antar pulau.',
+                'sumber_informasi' => 'Informan Pelabuhan & Intel Kodim/Lanal',
+                'tingkat_rawan' => 'tinggi',
+                'upaya_pencegahan' => 'Penguatan surveillance terpadu dan operasi intelijen bersama Bea Cukai dan KPPP Trisakti.',
+            ],
+            [
+                'user_id' => $admin->id,
+                'status_verifikasi' => 'disetujui',
+                'kecamatan' => 'Banjarmasin Selatan',
+                'latitude' => -3.34820000,
+                'longitude' => 114.59210000,
+                'alamat_spesifik' => 'Kawasan Industri Mantuil & Tepian Sungai Martapura',
+                'bidang' => 'Sosial Budaya',
+                'potensi_ancaman' => 'Sengketa batas kepemilikan lahan pemukiman bantaran sungai dengan pihak pengembang swasta.',
+                'sumber_informasi' => 'Laporan Tokoh Masyarakat & Lurah Setempat',
+                'tingkat_rawan' => 'sedang',
+                'upaya_pencegahan' => 'Pendekatan restorative mediator dan telaah yuridis hak alas tanah oleh Seksi Datun/Intelijen.',
+            ],
+            [
+                'user_id' => $staff1->id,
+                'status_verifikasi' => 'pending',
+                'kecamatan' => 'Banjarmasin Utara',
+                'latitude' => -3.28710000,
+                'longitude' => 114.59850000,
+                'alamat_spesifik' => 'Kawasan Kampus Kayutangi & Bundaran Hassan Basry',
+                'bidang' => 'Politik & Ideologi',
+                'potensi_ancaman' => 'Rencana konsolidasi aliansi mahasiswa terkait penyampaian aspirasi kebijakan anggaran daerah di depan DPRD.',
+                'sumber_informasi' => 'Cyber Intelligence & Observasi Terbuka Lapangan',
+                'tingkat_rawan' => 'rendah',
+                'upaya_pencegahan' => 'Monitoring penggalangan massa dan imbauan tertib hukum penyampaian pendapat di muka umum.',
+            ],
+            [
+                'user_id' => $staff2->id,
+                'status_verifikasi' => 'disetujui',
+                'kecamatan' => 'Banjarmasin Timur',
+                'latitude' => -3.32890000,
+                'longitude' => 114.61900000,
+                'alamat_spesifik' => 'Jl. Veteran & Komplek Pertokoan Kuripan',
+                'bidang' => 'Ideologi & Ketertiban',
+                'potensi_ancaman' => 'Aktivitas penggalangan dana berkedok yayasan sosial yang belum memiliki izin legalitas ormas dari Bakesbangpol.',
+                'sumber_informasi' => 'Aduan Masyarakat Terbuka',
+                'tingkat_rawan' => 'sedang',
+                'upaya_pencegahan' => 'Klarifikasi administrasi dan pembinaan terhadap pengurus organisasi.',
+            ],
+        ];
+
+        foreach ($kerawanans as $data) {
+            Kerawanan::create($data);
+        }
+
+        // 10. SEEDER JADWAL KEGIATAN INTELIJEN
+        $jadwals = [
+            [
+                'user_id' => $admin->id,
+                'nama_kegiatan' => 'Rapat Koordinasi Kominda (Komunitas Intelijen Daerah)',
+                'kategori' => 'Rapat Koordinasi',
+                'tanggal_kegiatan' => Carbon::now()->addDays(1)->format('Y-m-d'),
+                'jam_mulai' => '09:00:00',
+                'jam_selesai' => '12:00:00',
+                'lokasi' => 'Ruang Rapat Intelijen Kejari Banjarmasin',
+                'penanggung_jawab' => 'Kasi Intelijen Kejari Banjarmasin',
+                'peserta_target' => 'BAIS, BINDA Kalsel, Intel Polresta, Kodim 1007/Bjm',
+                'status' => 'terjadwal',
+                'keterangan' => 'Pembahasan evaluasi Ipoleksosbudhankam Triwulan III dan pemetaan potensi kerawanan pilkada.',
+            ],
+            [
+                'user_id' => $staff1->id,
+                'nama_kegiatan' => 'Penerangan Hukum Program Jaksa Masuk Sekolah (JMS)',
+                'kategori' => 'JMS',
+                'tanggal_kegiatan' => Carbon::now()->format('Y-m-d'),
+                'jam_mulai' => '08:30:00',
+                'jam_selesai' => '11:00:00',
+                'lokasi' => 'Aula Utama SMAN 2 Banjarmasin',
+                'penanggung_jawab' => 'Staff Intelijen 01',
+                'peserta_target' => '150 Siswa-Siswi & Guru Pembina',
+                'status' => 'berlangsung',
+                'keterangan' => 'Materi pencegahan penyalahgunaan narkoba dan kesadaran hukum berlalu lintas.',
+            ],
+            [
+                'user_id' => $staff2->id,
+                'nama_kegiatan' => 'Operasi Pengamanan Sumber Daya Organisasi (PAM SDO) Aset Kejaksaan',
+                'kategori' => 'PAM SDO',
+                'tanggal_kegiatan' => Carbon::now()->addDays(3)->format('Y-m-d'),
+                'jam_mulai' => '10:00:00',
+                'jam_selesai' => '14:30:00',
+                'lokasi' => 'Area Tanah Rumah Dinas Pegawai Kejari Banjarmasin',
+                'penanggung_jawab' => 'Ahmad Fauzi, S.H.',
+                'peserta_target' => 'Tim Pengamanan Fisik Seksi Intelijen',
+                'status' => 'terjadwal',
+                'keterangan' => 'Pemeriksaan patok batas fisik dan inventarisasi dokumen alas hak kepemilikan tanah negara.',
+            ],
+            [
+                'user_id' => $staff1->id,
+                'nama_kegiatan' => 'Pengawasan Lapangan Tenaga Kerja Asing (WNA)',
+                'kategori' => 'Operasi Intelijen',
+                'tanggal_kegiatan' => Carbon::now()->subDays(2)->format('Y-m-d'),
+                'jam_mulai' => '13:00:00',
+                'jam_selesai' => '16:00:00',
+                'lokasi' => 'Kantor PT. Kalimantan Mining Tech & Lokasi Proyek',
+                'penanggung_jawab' => 'Tim Operasional Intelijen Kejari',
+                'peserta_target' => 'WNA dan Bagian HRD Sponsor Perusahaan',
+                'status' => 'selesai',
+                'keterangan' => 'Verifikasi keabsahan dokumen ITAS/ITAP WNA Tenaga Ahli Pertambangan.',
+            ],
+        ];
+
+        foreach ($jadwals as $data) {
+            JadwalKegiatan::create($data);
         }
     }
 }

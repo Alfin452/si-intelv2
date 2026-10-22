@@ -12,6 +12,9 @@ use App\Livewire\Wna\WnaIndex;
 use App\Livewire\Ormas\OrmasIndex;
 use App\Livewire\PamSdo\PamSdoIndex;
 use App\Livewire\Jms\JmsIndex;
+use App\Livewire\Kerawanan\KerawananIndex;
+use App\Livewire\Jadwal\JadwalIndex;
+use App\Livewire\Monitoring\MonitoringIndex;
 // [BARU] Import Component Log Aktivitas
 use App\Livewire\Logs\LogIndex;
 
@@ -30,19 +33,29 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // 1. DASHBOARD & PROFIL
     Route::get('dashboard', DashboardIndex::class)->name('dashboard');
     Route::view('profile', 'profile')->name('profile');
+    Route::post('/notifications/mark-all-read', function () {
+        if (auth()->check()) {
+            auth()->user()->unreadNotifications->markAsRead();
+        }
+        return back();
+    })->name('notifications.mark-all-read');
 
     // 2. MODUL OPERASIONAL INTELIJEN
     Route::get('/lapinhar', LapinharIndex::class)->name('lapinhar.index');
     Route::get('/dpo', DpoIndex::class)->name('dpo.index');
     Route::get('/wna', WnaIndex::class)->name('wna.index');
     Route::get('/ormas', OrmasIndex::class)->name('ormas.index');
+    Route::get('/kerawanan', KerawananIndex::class)->name('kerawanan.index');
     Route::get('/pam-sdo', PamSdoIndex::class)->name('pam-sdo.index');
 
     // 3. MODUL PELAYANAN & GIAT (BINMATKUM)
     Route::get('/jms', JmsIndex::class)->name('jms.index');
-    // Note: Lapdu & Kerawanan dihapus agar sinkron dengan Sidebar
+    Route::get('/jadwal', JadwalIndex::class)->name('jadwal.index');
 
-    // 4. KHUSUS ADMINISTRATOR (SISTEM)
+    // 4. MONITORING KASUS & EVALUASI KINERJA PEGAWAI
+    Route::get('/monitoring', MonitoringIndex::class)->name('monitoring.index');
+
+    // 5. KHUSUS ADMINISTRATOR (SISTEM)
     Route::get('/users', UserIndex::class)->name('users.index');
 
     // [PENTING] Rute Log Aktivitas (Perbaikan Error)

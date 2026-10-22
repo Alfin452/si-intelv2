@@ -3,11 +3,14 @@
 namespace App\Livewire\Jms;
 
 use App\Models\JmsActivity;
+use App\Models\User;
+use App\Notifications\LaporanPetugasBaru;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Layout;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
 
@@ -59,7 +62,18 @@ class JmsIndex extends Component
 
         $data = $query->latest()->paginate(10);
 
-        return view('livewire.jms.jms-index', ['jms' => $data]);
+        $totalKegiatan = JmsActivity::count();
+        $totalPeserta = JmsActivity::sum('jumlah_peserta');
+        $totalDisetujui = JmsActivity::where('status_verifikasi', 'disetujui')->count();
+        $chartSekolah = JmsActivity::latest()->take(6)->get(['nama_sekolah', 'jumlah_peserta']);
+
+        return view('livewire.jms.jms-index', [
+            'jms' => $data,
+            'totalKegiatan' => $totalKegiatan,
+            'totalPeserta' => $totalPeserta,
+            'totalDisetujui' => $totalDisetujui,
+            'chartSekolah' => $chartSekolah,
+        ]);
     }
 
     public function create()
@@ -142,6 +156,17 @@ class JmsIndex extends Component
         } else {
             $dataToSave['user_id'] = Auth::id();
             JmsActivity::create($dataToSave);
+
+            $admins = User::where('role', 'admin')->get();
+            if ($admins->isNotEmpty()) {
+                Notification::send($admins, new LaporanPetugasBaru(
+                    'JMS',
+                    $this->nama_sekolah . ' (' . $this->materi . ')',
+                    Auth::user()->name,
+                    route('jms.index')
+                ));
+            }
+
             session()->flash('message', 'Kegiatan JMS baru berhasil ditambahkan.');
         }
 

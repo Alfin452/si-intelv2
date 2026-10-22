@@ -9,6 +9,8 @@ use App\Models\Ormas;
 use App\Models\Wna;
 use App\Models\JmsActivity;
 use App\Models\PamSdo;
+use App\Models\Kerawanan;
+use App\Models\JadwalKegiatan;
 use App\Models\PeriodePelaporan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -313,6 +315,9 @@ class DashboardIndex extends Component
             }
         }
 
+        $totalKerawanan = Kerawanan::count();
+        $totalJadwal = JadwalKegiatan::count();
+
         $chartData = [
             'dpo_buron' => Dpo::where('status_pencarian', 'buron')->count(),
             'dpo_tertangkap' => Dpo::where('status_pencarian', 'tertangkap')->count(),
@@ -326,7 +331,28 @@ class DashboardIndex extends Component
             'pam_selesai' => PamSdo::where('status_verifikasi', 'disetujui')->count(),
             'jms_terjadwal' => JmsActivity::where('status_verifikasi', 'pending')->count(),
             'jms_terlaksana' => JmsActivity::where('status_verifikasi', 'disetujui')->count(),
+            'kerawanan_tinggi' => Kerawanan::where('tingkat_rawan', 'tinggi')->count(),
+            'kerawanan_sedang' => Kerawanan::where('tingkat_rawan', 'sedang')->count(),
+            'kerawanan_rendah' => Kerawanan::where('tingkat_rawan', 'rendah')->count(),
+            'jadwal_terjadwal' => JadwalKegiatan::where('status', 'terjadwal')->count(),
+            'jadwal_berlangsung' => JadwalKegiatan::where('status', 'berlangsung')->count(),
+            'jadwal_selesai' => JadwalKegiatan::where('status', 'selesai')->count(),
         ];
+
+        // Jadwal kegiatan mendatang
+        $upcomingJadwals = JadwalKegiatan::whereIn('status', ['terjadwal', 'berlangsung'])
+            ->whereDate('tanggal_kegiatan', '>=', Carbon::now()->toDateString())
+            ->orderBy('tanggal_kegiatan', 'asc')
+            ->orderBy('jam_mulai', 'asc')
+            ->take(4)
+            ->get();
+
+        // Data Breakdown Kegiatan Khusus
+        $jmsList = JmsActivity::latest()->take(6)->get();
+        $pamCategories = PamSdo::select('kategori_pam', \DB::raw('count(*) as total'))
+            ->groupBy('kategori_pam')
+            ->pluck('total', 'kategori_pam')
+            ->toArray();
 
         $notifikasiDeadline = $this->getApproachingDeadlines();
         $latestActivities = $this->getLatestActivities();
@@ -339,14 +365,19 @@ class DashboardIndex extends Component
             'totalDpo' => $totalDpo,
             'totalOrmas' => $totalOrmas,
             'totalWna' => $totalWna,
+            'totalKerawanan' => $totalKerawanan,
+            'totalJadwal' => $totalJadwal,
             'latestActivities' => $latestActivities,
             'lapinharAktif' => $lapinharAktif,
             'pending' => $pending,
             'totalPending' => $totalPending,
             'periode' => $periode,
             'isPeriodeAktif' => $isPeriodeAktif,
-            'earlyWarnings' => $earlyWarnings, // Dioper ke view
+            'earlyWarnings' => $earlyWarnings,
             'chartData' => $chartData,
+            'upcomingJadwals' => $upcomingJadwals,
+            'jmsList' => $jmsList,
+            'pamCategories' => $pamCategories,
             'notifikasiDeadline' => $notifikasiDeadline 
         ])->layout('layouts.app', [
             'notifikasiDeadline' => $notifikasiDeadline 
